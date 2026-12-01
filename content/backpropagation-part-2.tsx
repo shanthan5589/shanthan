@@ -382,7 +382,7 @@ export const backpropagationPart2 = (
     />
 
     <MathBlock
-      expression={String.raw`dZ^{[2]}=\frac{\partial L}{\partial A^{[2]}}\sigma^{[2]\prime}\left(Z^{[2]}\right) \qquad \text(1, m)`}
+      expression={String.raw`dZ^{[2]}=\frac{\partial L}{\partial A^{[2]}}\odot\sigma^{[2]\prime}\left(Z^{[2]}\right) \qquad \text(1, m)`}
     />
     <MathBlock
       expression={String.raw`dW^{[2]}=\frac{1}{m}dZ^{[2]}A^{[1]T} \qquad \text(1, n_h)`}

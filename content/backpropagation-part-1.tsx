@@ -226,7 +226,7 @@ export const backpropagationPart1 = (
 
     <p>Averaging the contributions from all <InlineMath expression={String.raw`m`} /> examples gives:</p>
 
-    <MathBlock expression={String.raw`\boxed{dW = \frac{1}{m}dz\,x^{T}}  \qquad \text(1, n_x)`} />
+    <MathBlock expression={String.raw`\boxed{dW = \frac{1}{m}x\,dz^{T}}  \qquad \text(n_x, 1)`} />
 
     <p><strong>db — change in loss with respect to change in b:</strong></p>
 
@@ -279,7 +279,7 @@ export const backpropagationPart1 = (
 dz = \frac{\partial L}{\partial z} = \frac{\partial L}{\partial a} \cdot \frac{\partial a}{\partial z} = \frac{\partial L}{\partial a} \cdot \sigma'(z)
 `} />
 
-    <MathBlock expression={String.raw`{dW = \frac{1}{m}dz\,x^{T}}  `} />
+    <MathBlock expression={String.raw`{dW = \frac{1}{m}x\,dz^{T}}  `} />
 
     <MathBlock expression={String.raw`
 db = \frac{1}{m}\sum_{i=1}^{m}dz^{(i)}
