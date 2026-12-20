@@ -12,6 +12,7 @@ export default function Page() {
   return (
     <article className="editorial-content listing-page">
       <h1 className="page-title">Thoughts</h1>
+      <p className="page-intro">Short notes and thoughts.</p>
       {sorted.length > 0 ? (
         <div className="thought-list">
           {sorted.map((thought, index) => (
