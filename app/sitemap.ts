@@ -25,6 +25,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "weekly",
       priority: 0.5,
     },
+    {
+      url: getUrl("/thoughts"),
+      lastModified: new Date(),
+      changeFrequency: "weekly",
+      priority: 0.5,
+    },
     ...blogPosts.map<MetadataRoute.Sitemap[number]>((post) => ({
       url: getUrl(`/blog/${post.slug}`),
       lastModified: new Date(post.date),

@@ -28,6 +28,9 @@ function Nav() {
           <li>
             <NavLink href="/blog">Blog</NavLink>
           </li>
+          <li>
+            <NavLink href="/thoughts">Thoughts</NavLink>
+          </li>
         </ul>
       </nav>
     </header>
