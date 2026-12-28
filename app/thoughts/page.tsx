@@ -10,23 +10,27 @@ export default function Page() {
   const sorted = thoughts.toSorted((a, b) => Date.parse(b.date) - Date.parse(a.date));
 
   return (
-    <article className="editorial-content listing-page">
-      <h1 className="page-title">Thoughts</h1>
-      <p className="page-intro">Short notes and thoughts.</p>
+    <div className="st-thought-list" aria-label="Thoughts">
       {sorted.length > 0 ? (
-        <div className="thought-list">
-          {sorted.map((thought, index) => (
-            <ThoughtItem key={`${thought.date}-${index}`} {...thought} />
-          ))}
-        </div>
+        sorted.map((thought, index) => (
+          <ThoughtItem key={`${thought.date}-${index}`} {...thought} />
+        ))
       ) : (
-        <p className="muted">No thoughts yet.</p>
+        <p className="st-note">No thoughts yet.</p>
       )}
-    </article>
+    </div>
   );
 }
 
-function ThoughtItem({ date: rawDate, text, url }: { date: string; text: string; url?: string }) {
+function ThoughtItem({
+  date: rawDate,
+  text,
+  url,
+}: {
+  date: string;
+  text: string;
+  url?: string;
+}) {
   const date = new Intl.DateTimeFormat("en-US", {
     dateStyle: "medium",
     timeZone: "UTC",
@@ -34,16 +38,21 @@ function ThoughtItem({ date: rawDate, text, url }: { date: string; text: string;
 
   const content = (
     <>
-      <p className="thought-meta">{date}</p>
-      <p className="thought-text">{text}</p>
+      <p className="st-thought-date">{date}</p>
+      <p className="st-thought-body">{text}</p>
     </>
   );
 
   return url ? (
-    <a href={url} className="thought-item" target="_blank" rel="noreferrer noopener">
+    <a
+      href={url}
+      className="st-thought-row"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
       {content}
     </a>
   ) : (
-    <div className="thought-item">{content}</div>
+    <div className="st-thought-row">{content}</div>
   );
 }

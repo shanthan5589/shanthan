@@ -1,4 +1,4 @@
-import { blogPosts } from "@/content/posts";
+import { getBlogSummary, getVisibleBlogPosts } from "@/content/posts";
 import { createMetadata } from "@/lib/metadata";
 import { Card } from "./card";
 
@@ -8,34 +8,30 @@ export const metadata = createMetadata({
 });
 
 export default function Page() {
-  const posts = blogPosts
-    .filter(
-      (post) =>
-        post.slug !== "backpropagation-part-2" && post.slug !== "backpropagation-part-3",
-    )
-    .toSorted((a, b) => Date.parse(b.date) - Date.parse(a.date));
+  const posts = getVisibleBlogPosts();
 
   return (
-    <article className="editorial-content listing-page">
-      <h1 className="page-title">Blog</h1>
-      <p className="page-intro">Articles and blog posts.</p>
-      {posts.length > 0 ? (
-        <div className="post-list">
-          {posts.map((post) => (
-            <Card
-              key={post.slug}
-              {...post}
-              description={
-                post.slug === "backpropagation-part-1"
-                  ? "Understanding backpropagation in neural networks."
-                  : post.description
-              }
-            />
-          ))}
-        </div>
-      ) : (
-        <p className="muted">No posts yet.</p>
-      )}
-    </article>
+    <div className="st-work">
+      <section className="st-section" aria-labelledby="blog-heading">
+        <h1 id="blog-heading" className="st-section-label">
+          Blog
+        </h1>
+        {posts.length > 0 ? (
+          <ul className="st-detail-list">
+            {posts.map((post) => (
+              <Card
+                key={post.slug}
+                slug={post.slug}
+                title={post.title}
+                date={post.date}
+                description={getBlogSummary(post)}
+              />
+            ))}
+          </ul>
+        ) : (
+          <p className="st-note">No posts yet.</p>
+        )}
+      </section>
+    </div>
   );
 }

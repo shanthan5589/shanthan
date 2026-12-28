@@ -2,12 +2,25 @@ import { blogPosts } from "@/content/posts";
 import { createMetadata } from "@/lib/metadata";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { ArticleShell } from "./article-shell";
 import { CommentsWithAuth } from "./page.client";
+
+function formatArticleDate(rawDate: string): string {
+  const date = new Date(rawDate);
+  const day = date.getUTCDate();
+  const month = new Intl.DateTimeFormat("en-US", {
+    month: "long",
+    timeZone: "UTC",
+  }).format(date);
+  const year = date.getUTCFullYear();
+  return `${day} ${month}, ${year}`;
+}
 
 export default async function Page({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
   const post = blogPosts.find((item) => item.slug === id);
   if (!post) notFound();
+
   const isBackpropagationSeries = id.startsWith("backpropagation-part-");
   const footerLink =
     id === "backpropagation-part-1"
@@ -18,33 +31,47 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
             href: "/blog",
             label: "Back to blog",
           };
+
   const updatedAt = new Intl.DateTimeFormat("en-US", {
     dateStyle: "long",
     timeZone: "UTC",
   }).format(new Date(post.date));
 
   return (
-    <div className={isBackpropagationSeries ? "series-page" : undefined}>
-      {isBackpropagationSeries ? <BackpropagationSeriesNav currentSlug={id} /> : null}
-      <article className="editorial-content blog-post">
-        <h1 className="post-title">{post.title}</h1>
-        <p className="post-description">{post.description}</p>
+    <ArticleShell key={id}>
+      {isBackpropagationSeries ? (
+        <BackpropagationSeriesNavDesktop currentSlug={id} />
+      ) : null}
+
+      <article className="blog-post">
+        <header className="st-article-head">
+          <h1 className="st-article-title">{post.title}</h1>
+          <time className="st-article-date" dateTime={post.date}>
+            {formatArticleDate(post.date)}
+          </time>
+        </header>
+        {post.description ? (
+          <p className="st-article-desc">{post.description}</p>
+        ) : null}
+        {isBackpropagationSeries ? (
+          <BackpropagationSeriesNavMobile currentSlug={id} />
+        ) : null}
         <div className="post-body">{post.content}</div>
       </article>
-      <footer className="post-footer">
-        <p className="last-updated">
-          <span>Last Updated:</span>{" "}
-          <span>{updatedAt}</span>
-        </p>
-        <Link
-          href={footerLink.href}
-          className="back-link"
-        >
-          {footerLink.label}
-        </Link>
-      </footer>
+
+      <div className="post-footer-wrap">
+        <footer className="post-footer">
+          <p className="last-updated">
+            <span>Last Updated:</span> <span>{updatedAt}</span>
+          </p>
+          <Link href={footerLink.href} className="back-link">
+            {footerLink.label}
+          </Link>
+        </footer>
+      </div>
+
       <CommentsWithAuth page={id} />
-    </div>
+    </ArticleShell>
   );
 }
 
@@ -54,32 +81,40 @@ const backpropagationParts = [
   { slug: "backpropagation-part-3", label: "Part 3" },
 ] as const;
 
-function BackpropagationSeriesNav({ currentSlug }: { currentSlug: string }) {
-  const links = backpropagationParts.map((part) => (
-    <li key={part.slug}>
-      <Link
-        href={`/blog/${part.slug}`}
-        aria-current={part.slug === currentSlug ? "page" : undefined}
-      >
-        {part.label}
-      </Link>
-    </li>
-  ));
-
+function BackpropagationSeriesNavDesktop({ currentSlug }: { currentSlug: string }) {
   return (
-    <>
-      <aside className="series-nav-desktop" aria-label="Backpropagation article parts">
-        <p>Backpropagation</p>
-        <ol>{links}</ol>
-      </aside>
-      <details className="series-nav-mobile">
-        <summary>Parts</summary>
-        <nav aria-label="Backpropagation article parts">
-          <p>Backpropagation</p>
-          <ol>{links}</ol>
-        </nav>
-      </details>
-    </>
+    <aside className="st-series-desktop" aria-label="Backpropagation article parts">
+      <p>Backpropagation</p>
+      <ol>
+        {backpropagationParts.map((part) => (
+          <li key={part.slug}>
+            <Link
+              href={`/blog/${part.slug}`}
+              aria-current={part.slug === currentSlug ? "page" : undefined}
+            >
+              {part.label}
+            </Link>
+          </li>
+        ))}
+      </ol>
+    </aside>
+  );
+}
+
+function BackpropagationSeriesNavMobile({ currentSlug }: { currentSlug: string }) {
+  return (
+    <nav className="st-series-mobile" aria-label="Backpropagation article parts">
+      <span>Series:</span>
+      {backpropagationParts.map((part) => (
+        <Link
+          key={part.slug}
+          href={`/blog/${part.slug}`}
+          aria-current={part.slug === currentSlug ? "page" : undefined}
+        >
+          {part.label}
+        </Link>
+      ))}
+    </nav>
   );
 }
 

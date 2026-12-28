@@ -53,3 +53,32 @@ export const blogPosts: BlogPost[] = [
     content: mesoGPT,
   },
 ];
+
+export function getVisibleBlogPosts(): BlogPost[] {
+  return blogPosts
+    .filter(
+      (post) =>
+        post.slug !== "backpropagation-part-2" && post.slug !== "backpropagation-part-3",
+    )
+    .toSorted((a, b) => Date.parse(b.date) - Date.parse(a.date));
+}
+
+export function getBlogSummary(post: BlogPost): string {
+  return post.slug === "backpropagation-part-1"
+    ? "Understanding backpropagation in neural networks."
+    : post.description;
+}
+
+export function toIndexNote(text: string): string {
+  const trimmed = text.replace(/\.$/, "");
+  if (!trimmed) return "";
+  return trimmed.charAt(0).toLowerCase() + trimmed.slice(1);
+}
+
+export function formatMonthYear(rawDate: string): string {
+  return new Intl.DateTimeFormat("en-US", {
+    month: "short",
+    year: "numeric",
+    timeZone: "UTC",
+  }).format(new Date(rawDate));
+}

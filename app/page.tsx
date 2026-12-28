@@ -1,81 +1,135 @@
-import type { ReactNode } from "react";
+import Link from "next/link";
+import {
+  formatMonthYear,
+  getBlogSummary,
+  getVisibleBlogPosts,
+  toIndexNote,
+} from "@/content/posts";
+import { projects } from "@/content/projects";
+import { IndexRow } from "./components/index-row";
+
+const FEATURED_PROJECTS_COUNT = 4;
+
+const ELSEWHERE = [
+  {
+    title: "GitHub",
+    note: "@shanthan5589",
+    href: "https://github.com/shanthan5589",
+  },
+  {
+    title: "X",
+    note: "@shanthan5589",
+    href: "https://x.com/shanthan5589",
+  },
+  {
+    title: "Email",
+    note: "shanthan.yxo@gmail.com",
+    href: "mailto:shanthan.yxo@gmail.com",
+  },
+] as const;
 
 export default function Home() {
-  return (
-    <article className="editorial-content home-page">
-      <h1 className="page-title">About</h1>
+  const featuredProjects = projects.slice(0, FEATURED_PROJECTS_COUNT);
+  const remainingProjects = projects.length - featuredProjects.length;
+  const posts = getVisibleBlogPosts();
 
-      <p>Hi there, I’m Shanthan. 21, CS (AIML) undergrad.</p>
-      <p>
-        I spend most of my time learning about LLMs and training them on powerful GPUs, while
-        occasionally building vibe-coded products. I’ve been using WSL to familiarize 
-        myself with command-line workflows.
-      </p>
-      <p>
-        I recently built mesoGPT, a 97.7M-parameter model pretrained from scratch on 1.95B 
-        tokens. Before that, I built microGPT and several other ML projects, such as Mitosis Detector and Event Horizon.
-      </p>
-      <div className="social-links">
-        <Badge href="https://github.com/shanthan5589">
-          <svg aria-hidden="true" viewBox="0 0 24 24" className="size-4">
-            <path
-              fill="currentColor"
-              d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"
-            />
-          </svg>
-          GitHub
-        </Badge>
-        <Badge href="https://x.com/shanthan5589">
-          <svg aria-hidden="true" viewBox="0 0 24 24" className="size-4">
-            <path
-              fill="currentColor"
-              d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"
-            />
-          </svg>
-          Twitter
-        </Badge>
-        <Badge href="mailto:shanthan.yxo@gmail.com">
-          <svg
-            aria-hidden="true"
-            viewBox="0 0 24 24"
-            className="social-icon-mail shrink-0"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2.25"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          >
-            <rect x="1.5" y="4" width="21" height="16" rx="2.5" />
-            <path d="m22 7-8.9 5.65a2.05 2.05 0 0 1-2.2 0L2 7" />
-          </svg>
-          Email
-        </Badge>
-      </div>
-      {/*
-      <p className="contact-note">
-        Before messaging, a quick read:{" "}
-        <a
-          href="https://nohello.net/en/"
-          target="_blank"
-          rel="noreferrer noopener"
-        >
-          nohello.net
-        </a>
-        .
-      </p>
-      */}
-    </article>
-  );
-}
-
-function Badge({ href, children }: { href: string; children: ReactNode }) {
   return (
-    <a
-      href={href}
-      rel="noreferrer noopener"
-      className="social-link"
-    >
-      {children}
-    </a>
+    <div className="st-work">
+      <section id="about" className="st-section" aria-labelledby="section-about">
+        <h2 id="section-about" className="st-section-label">
+          About
+        </h2>
+        <div className="st-bio">
+          <p>Hi there, I’m Shanthan. 21, CS (AIML) undergrad.</p>
+          <p>
+            I spend most of my time learning about LLMs and training them on powerful GPUs,
+            while occasionally building vibe-coded products. I’ve been using WSL to familiarize
+            myself with command-line workflows.
+          </p>
+          <p>
+            I recently built mesoGPT, a 97.7M-parameter model pretrained from scratch on 1.95B
+            tokens. Before that, I built microGPT and several other ML projects, such as Mitosis
+            Detector and Event Horizon.
+          </p>
+        </div>
+      </section>
+
+      <section className="st-section" aria-labelledby="section-projects">
+        <h2 id="section-projects" className="st-section-label">
+          <Link href="/projects" className="st-section-label-link">
+            Projects
+          </Link>
+        </h2>
+        <ul className="st-list">
+          {featuredProjects.map((project) => (
+            <IndexRow
+              key={project.href}
+              title={project.name}
+              note={project.shortDescription}
+              href={project.href}
+              external
+            />
+          ))}
+          {remainingProjects > 0 ? (
+            <IndexRow
+              title={`+ ${remainingProjects} more`}
+              href="/projects"
+              mutedOnly
+            />
+          ) : null}
+        </ul>
+      </section>
+
+      <section className="st-section" aria-labelledby="section-blog">
+        <h2 id="section-blog" className="st-section-label">
+          <Link href="/blog" className="st-section-label-link">
+            Blog
+          </Link>
+        </h2>
+        <ul className="st-list">
+          {posts.map((post) => (
+            <IndexRow
+              key={post.slug}
+              title={post.title}
+              note={toIndexNote(getBlogSummary(post))}
+              right={formatMonthYear(post.date)}
+              href={`/blog/${post.slug}`}
+            />
+          ))}
+        </ul>
+      </section>
+
+      <section className="st-section" aria-labelledby="section-thoughts">
+        <h2 id="section-thoughts" className="st-section-label">
+          <Link href="/thoughts" className="st-section-label-link">
+            Thoughts
+          </Link>
+        </h2>
+        <ul className="st-list">
+          <IndexRow
+            title="Opinions on AI, software and design"
+            href="/thoughts"
+          />
+        </ul>
+      </section>
+
+      <section className="st-section" aria-labelledby="section-elsewhere">
+        <h2 id="section-elsewhere" className="st-section-label">
+          Elsewhere
+        </h2>
+        <ul className="st-list">
+          {ELSEWHERE.map((item) => (
+            <IndexRow
+              key={item.href}
+              title={item.title}
+              note={item.note}
+              href={item.href}
+              external
+              isHandle
+            />
+          ))}
+        </ul>
+      </section>
+    </div>
   );
 }

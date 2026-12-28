@@ -17,13 +17,14 @@ export function Card({
   }).format(new Date(rawDate));
 
   return (
-    <Link
-      href={`/blog/${slug}`}
-      className="post-list-item"
-    >
-      <span className="post-meta">{date}</span>
-      <h2>{title}</h2>
-      <p>{description}</p>
-    </Link>
+    <li>
+      <Link href={`/blog/${slug}`} className="st-detail-link">
+        <div className="st-detail-head">
+          <h2 className="st-detail-title">{title}</h2>
+          <span className="st-when">{date}</span>
+        </div>
+        <p className="st-detail-desc">{description}</p>
+      </Link>
+    </li>
   );
 }

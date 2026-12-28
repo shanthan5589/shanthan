@@ -1,0 +1,82 @@
+export interface ProjectItem {
+  name: string;
+  shortDescription: string;
+  description: string;
+  href: string;
+}
+
+export const projects: ProjectItem[] = [
+  {
+    name: "mesoGPT",
+    shortDescription: "a 97.7M-parameter LLM pretrained on 1.95B tokens",
+    description:
+      "Implemented a 97.7M-parameter decoder-only Transformer in PyTorch and pretrained it from scratch on 1.95B tokens"
+      + " using a single NVIDIA L40S GPU for 20.8 hours with a training cost of $38.7, achieving a validation BPB of 1.1509.",
+    href: "https://github.com/shanthan5589/mesoGPT",
+  },
+  {
+    name: "microGPT",
+    shortDescription: "a 10.8M-parameter character-level Transformer",
+    description:
+      "Built a 10.8M-parameter character-level Transformer and trained the model on an NVIDIA T4 GPU with a 256-character"
+      + " context window, achieving a validation loss of 1.786.",
+    href: "https://github.com/shanthan5589/microGPT",
+  },
+  {
+    name: "Event Horizon",
+    shortDescription: "a RAG Q&A system for black-hole physics",
+    description:
+      "A retrieval-augmented Q&A system that makes black-hole physics literature easier to explore through natural-language questions.",
+    href: "https://huggingface.co/spaces/shanthan5589/event-horizon",
+  },
+  {
+    name: "AI Fluency Test",
+    shortDescription: "an LLM-powered AI tool-use assessment",
+    description:
+      "An LLM-powered platform that creates realistic work scenarios from a resume and evaluates practical AI tool-use strategy on a 0–100 rubric.",
+    href: "https://ai-fluency-test.vercel.app/",
+  },
+  {
+    name: "Edu",
+    shortDescription: "an AI proficiency platform across five domains",
+    description:
+      "An AI proficiency assessment platform that measures how effectively users apply AI tools across five practical domains.",
+    href: "https://edu.castorai.in/",
+  },
+  {
+    name: "Mitosis Detector",
+    shortDescription: "a YOLOv8 and EfficientNet histopathology pipeline",
+    description:
+      "Built a two-stage pipeline combining YOLOv8 with an EfficientNet-B2 classifier trained on hard negatives to detect"
+      + " mitotic figures in histopathology patches extracted from whole-slide images across varying staining protocols.",
+    href: "https://github.com/shanthan5589/mitosis-detector",
+  },
+  {
+    name: "Mind Archive",
+    shortDescription: "an AI-assisted journaling app for ideas",
+    description:
+      "An AI-assisted journaling app for capturing thoughts, revisiting entries, and discovering patterns and connections across ideas.",
+    href: "https://archive.shanthan.dev",
+  },
+  {
+    name: "Product Price Tracker",
+    shortDescription: "an e-commerce tracker with LSTM predictions",
+    description:
+      "A price-intelligence tool that tracks Indian e-commerce listings, sends price-drop alerts, and predicts future prices with an LSTM model.",
+    href: "https://product-price-tracker-sjlo.onrender.com",
+  },
+  {
+    name: "House Price Prediction",
+    shortDescription: "an XGBoost Kaggle pipeline in the top 300",
+    description:
+      "An end-to-end Kaggle regression pipeline using feature-aware preprocessing and XGBoost, reaching the public leaderboard's top 300.",
+    href: "https://github.com/shanthan5589/house-price-prediction",
+  },
+  {
+    name: "Portfolio Website",
+    shortDescription: "a minimal personal website built with Next.js",
+    description:
+      "A fast, minimal personal website designed to present my profile, highlight current projects, and make it easy to connect.",
+    href: "https://github.com/shanthan5589/shanthan",
+  },
+];
