@@ -151,6 +151,7 @@
   line-height: 1.25rem;
   font-weight: 450;
   font-variant-numeric: tabular-nums;
+  white-space: nowrap;
 }
 
 /* Two-column editorial index layout */

@@ -47,11 +47,45 @@ export function Main({ children }: { children: React.ReactNode }) {
   );
 }
 
+function getMsUntilNextMidnight(now: Date): number {
+  const nextMidnight = new Date(
+    now.getFullYear(),
+    now.getMonth(),
+    now.getDate() + 1,
+  );
+  return Math.max(1000, nextMidnight.getTime() - now.getTime() + 100);
+}
+
 function SiteHeader({ pathname }: { pathname: string }) {
-  const [dateLabel, setDateLabel] = useState(() => formatHeaderDate(new Date()));
+  const [dateLabel, setDateLabel] = useState("");
 
   useEffect(() => {
-    setDateLabel(formatHeaderDate(new Date()));
+    let timeoutId: number | undefined;
+
+    const syncDate = () => {
+      const now = new Date();
+      setDateLabel(formatHeaderDate(now));
+      window.clearTimeout(timeoutId);
+      timeoutId = window.setTimeout(syncDate, getMsUntilNextMidnight(now));
+    };
+
+    const handleVisibility = () => {
+      if (document.visibilityState === "visible") {
+        syncDate();
+      }
+    };
+
+    syncDate();
+    document.addEventListener("visibilitychange", handleVisibility);
+    window.addEventListener("focus", syncDate);
+    window.addEventListener("pageshow", syncDate);
+
+    return () => {
+      window.clearTimeout(timeoutId);
+      document.removeEventListener("visibilitychange", handleVisibility);
+      window.removeEventListener("focus", syncDate);
+      window.removeEventListener("pageshow", syncDate);
+    };
   }, []);
 
   const mobileLabel = getMobileRightLabel(pathname, dateLabel);
@@ -80,9 +114,7 @@ function SiteHeader({ pathname }: { pathname: string }) {
         </ul>
       </nav>
 
-      <span className="st-head-meta" suppressHydrationWarning>
-        {mobileLabel}
-      </span>
+      <span className="st-head-meta">{mobileLabel}</span>
     </header>
   );
 }
