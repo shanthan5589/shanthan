@@ -1,3 +1,4 @@
+import { formatMonthYear } from "@/content/posts";
 import { projects } from "@/content/projects";
 import { createMetadata } from "@/lib/metadata";
 
@@ -24,6 +25,11 @@ export default function Page() {
               >
                 <div className="st-detail-head">
                   <h2 className="st-detail-title">{project.name}</h2>
+                  {project.date ? (
+                    <span className="st-when">
+                      {formatMonthYear(project.date)}
+                    </span>
+                  ) : null}
                 </div>
                 <p className="st-detail-desc">{project.description}</p>
               </a>

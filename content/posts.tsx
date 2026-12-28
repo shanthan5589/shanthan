@@ -69,8 +69,15 @@ export function getBlogSummary(post: BlogPost): string {
     : post.description;
 }
 
-export function toIndexNote(text: string): string {
-  const trimmed = text.replace(/\.$/, "");
+const INDEX_NOTES: Record<string, string> = {
+  "there-is-no-engineer-in-me": "thoughts on AI and purpose",
+  mesogpt: "building and training LLMs from scratch",
+  "backpropagation-part-1": "explained",
+};
+
+export function getBlogIndexNote(post: BlogPost): string {
+  if (post.slug in INDEX_NOTES) return INDEX_NOTES[post.slug];
+  const trimmed = post.description.replace(/\.$/, "");
   if (!trimmed) return "";
   return trimmed.charAt(0).toLowerCase() + trimmed.slice(1);
 }

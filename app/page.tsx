@@ -1,14 +1,18 @@
 import Link from "next/link";
 import {
   formatMonthYear,
-  getBlogSummary,
+  getBlogIndexNote,
   getVisibleBlogPosts,
-  toIndexNote,
 } from "@/content/posts";
-import { projects } from "@/content/projects";
+import { projects, type ProjectItem } from "@/content/projects";
 import { IndexRow } from "./components/index-row";
 
-const FEATURED_PROJECTS_COUNT = 4;
+const FEATURED_PROJECT_NAMES = [
+  "Centroid Router",
+  "Event Horizon",
+  "mesoGPT",
+  "AI Fluency Test",
+] as const;
 
 const ELSEWHERE = [
   {
@@ -29,7 +33,9 @@ const ELSEWHERE = [
 ] as const;
 
 export default function Home() {
-  const featuredProjects = projects.slice(0, FEATURED_PROJECTS_COUNT);
+  const featuredProjects = FEATURED_PROJECT_NAMES.map((name) =>
+    projects.find((project) => project.name === name),
+  ).filter((project): project is ProjectItem => Boolean(project));
   const remainingProjects = projects.length - featuredProjects.length;
   const posts = getVisibleBlogPosts();
 
@@ -47,9 +53,9 @@ export default function Home() {
             myself with command-line workflows.
           </p>
           <p>
-            I recently built mesoGPT, a 97.7M-parameter model pretrained from scratch on 1.95B
-            tokens. Before that, I built microGPT and several other ML projects, such as Mitosis
-            Detector and Event Horizon.
+            I recently built Centroid Router which is a cost aware LLM routing gateway.
+            Before that, I built mesoGPT and several other ML projects, such as Event Horizon
+            and Mitosis Detector.
           </p>
         </div>
       </section>
@@ -66,6 +72,7 @@ export default function Home() {
               key={project.href}
               title={project.name}
               note={project.shortDescription}
+              right={project.date ? formatMonthYear(project.date) : undefined}
               href={project.href}
               external
             />
@@ -91,7 +98,7 @@ export default function Home() {
             <IndexRow
               key={post.slug}
               title={post.title}
-              note={toIndexNote(getBlogSummary(post))}
+              note={getBlogIndexNote(post)}
               right={formatMonthYear(post.date)}
               href={`/blog/${post.slug}`}
             />
