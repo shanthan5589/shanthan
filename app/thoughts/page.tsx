@@ -1,3 +1,4 @@
+import { formatShortDate } from "@/content/posts";
 import { thoughts } from "@/content/thoughts";
 import { createMetadata } from "@/lib/metadata";
 
@@ -31,10 +32,7 @@ function ThoughtItem({
   text: string;
   url?: string;
 }) {
-  const date = new Intl.DateTimeFormat("en-US", {
-    dateStyle: "medium",
-    timeZone: "UTC",
-  }).format(new Date(rawDate));
+  const date = formatShortDate(rawDate);
 
   const content = (
     <>

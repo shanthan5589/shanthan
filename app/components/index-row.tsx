@@ -1,13 +1,15 @@
 import Link from "next/link";
+import type { ReactNode } from "react";
 
 export interface IndexRowProps {
   title: string;
   note?: string;
   right?: string;
-  href: string;
+  href?: string;
   external?: boolean;
   isHandle?: boolean;
   mutedOnly?: boolean;
+  children?: ReactNode;
 }
 
 /** Single row in the benji.org-style two-column index list. */
@@ -19,6 +21,7 @@ export function IndexRow({
   external = false,
   isHandle = false,
   mutedOnly = false,
+  children,
 }: IndexRowProps) {
   const solo = !note && !mutedOnly;
   const content = (
@@ -42,6 +45,15 @@ export function IndexRow({
     </span>
   );
 
+  if (!href) {
+    return (
+      <li>
+        <div className="st-row-static">{content}</div>
+        {children}
+      </li>
+    );
+  }
+
   if (external) {
     return (
       <li>
@@ -54,6 +66,7 @@ export function IndexRow({
         >
           {content}
         </a>
+        {children}
       </li>
     );
   }
@@ -67,6 +80,7 @@ export function IndexRow({
       >
         {content}
       </Link>
+      {children}
     </li>
   );
 }

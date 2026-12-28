@@ -89,3 +89,12 @@ export function formatMonthYear(rawDate: string): string {
     timeZone: "UTC",
   }).format(new Date(rawDate));
 }
+
+export function formatShortDate(rawDate: string): string {
+  return new Intl.DateTimeFormat("en-US", {
+    month: "short",
+    day: "2-digit",
+    year: "numeric",
+    timeZone: "UTC",
+  }).format(new Date(rawDate));
+}

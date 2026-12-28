@@ -4,14 +4,14 @@ import {
   getBlogIndexNote,
   getVisibleBlogPosts,
 } from "@/content/posts";
-import { projects, type ProjectItem } from "@/content/projects";
+import { castorAiWork, projects, type ProjectItem } from "@/content/projects";
 import { IndexRow } from "./components/index-row";
 
 const FEATURED_PROJECT_NAMES = [
   "Centroid Router",
   "Event Horizon",
   "mesoGPT",
-  "AI Fluency Test",
+  "Mitosis Detector",
 ] as const;
 
 const ELSEWHERE = [
@@ -58,6 +58,30 @@ export default function Home() {
             and Mitosis Detector.
           </p>
         </div>
+      </section>
+
+      <section className="st-section" aria-labelledby="section-work">
+        <h2 id="section-work" className="st-section-label">
+          Work
+        </h2>
+        <ul className="st-list">
+          <IndexRow
+            title={castorAiWork.company}
+            right={formatMonthYear(castorAiWork.date)}
+          >
+            <ul className="st-tree">
+              {castorAiWork.items.map((item) => (
+                <IndexRow
+                  key={item.name}
+                  title={item.name}
+                  note={item.shortDescription}
+                  href={item.href}
+                  external
+                />
+              ))}
+            </ul>
+          </IndexRow>
+        </ul>
       </section>
 
       <section className="st-section" aria-labelledby="section-projects">

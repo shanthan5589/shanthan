@@ -13,7 +13,7 @@ export default function Page() {
   return (
     <div className="st-work">
       <section className="st-section" aria-labelledby="blog-heading">
-        <h1 id="blog-heading" className="st-section-label">
+        <h1 id="blog-heading" className="st-section-label st-listing-label">
           Blog
         </h1>
         {posts.length > 0 ? (

@@ -167,6 +167,10 @@
   padding-top: 1.5rem;
 }
 
+.st-detail-section + .st-detail-section {
+  padding-top: 2rem;
+}
+
 .st-section-label {
   margin: 0;
   padding-top: 0.1875rem;
@@ -228,7 +232,7 @@
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
-  column-gap: 1rem;
+  column-gap: 0.75rem;
 }
 
 .st-lead {
@@ -249,9 +253,15 @@
 
 .st-when {
   flex: 0 0 auto;
+  width: 4.25rem;
+  text-align: left;
   color: var(--dim);
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
+}
+
+.st-when-full {
+  width: 5.75rem;
 }
 
 .st-row-link:focus-visible {
@@ -268,6 +278,29 @@
   .st-row-link[data-solo="true"]:hover .st-title {
     color: var(--dim);
   }
+}
+
+.st-tree {
+  margin: 0;
+  padding: 0 0 0 0.875rem;
+  list-style: none;
+}
+
+.st-tree li {
+  position: relative;
+}
+
+.st-tree li::before {
+  content: "";
+  position: absolute;
+  left: -0.5rem;
+  top: 0.3125rem;
+  width: 0.375rem;
+  height: 0.5625rem;
+  border-left: 1px solid var(--dim-soft);
+  border-bottom: 1px solid var(--dim-soft);
+  border-bottom-left-radius: 1px;
+  pointer-events: none;
 }
 
 /* Detailed listing pages (/projects, /blog, /thoughts) */
@@ -820,86 +853,6 @@
   content: "\00a0\00a0\00a0\00a0";
 }
 
-/* Floating bottom section TOC pill (benji.org/annotating style) */
-.st-toc-wrap {
-  position: fixed;
-  left: 50%;
-  bottom: calc(1.25rem + env(safe-area-inset-bottom));
-  transform: translateX(-50%);
-  z-index: 35;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-
-.st-toc-pill {
-  display: inline-flex;
-  align-items: center;
-  height: 2rem;
-  padding: 0 0.875rem;
-  border: 1px solid rgba(0, 0, 0, 0.08);
-  border-radius: 999px;
-  background: #f5f5f3;
-  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
-  color: var(--ink);
-  font-family: var(--font-primary);
-  font-size: 0.8125rem;
-  line-height: 1;
-  font-weight: 450;
-  cursor: pointer;
-  white-space: nowrap;
-  max-width: min(85vw, 22rem);
-  transition: background-color 0.14s ease;
-}
-
-.st-toc-pill:hover {
-  background: #eeeeec;
-}
-
-.st-toc-pill-label {
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.st-toc-menu {
-  margin-bottom: 0.5rem;
-  min-width: 14rem;
-  max-width: min(88vw, 22rem);
-  max-height: 55vh;
-  overflow-y: auto;
-  padding: 0.375rem;
-  border: 1px solid rgba(0, 0, 0, 0.08);
-  border-radius: 0.75rem;
-  background: #fdfdfc;
-  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.1);
-}
-
-.st-toc-menu button {
-  display: block;
-  width: 100%;
-  padding: 0.4375rem 0.625rem;
-  border: 0;
-  border-radius: 0.4375rem;
-  background: transparent;
-  color: var(--dim);
-  font-family: var(--font-primary);
-  font-size: 0.8125rem;
-  line-height: 1.25rem;
-  text-align: left;
-  cursor: pointer;
-  transition: color 0.12s ease, background-color 0.12s ease;
-}
-
-.st-toc-menu button:hover {
-  color: var(--ink);
-  background: rgba(0, 0, 0, 0.04);
-}
-
-.st-toc-menu button[data-active="true"] {
-  color: var(--ink);
-  font-weight: 500;
-}
-
 /* Article footer & comments */
 .post-footer-wrap {
   margin-top: 3rem;
@@ -944,7 +897,6 @@
 
 .comments {
   margin-top: 2rem;
-  padding-bottom: 3rem;
   overflow: hidden;
 }
 
@@ -956,16 +908,17 @@
 
   .st-back-mobile {
     display: inline-block;
-    margin-bottom: 1.75rem;
-    color: var(--dim);
+    margin-bottom: 2rem;
+    color: var(--ink);
     text-decoration: none;
     font-size: 0.875rem;
     line-height: 1.25rem;
+    font-weight: 450;
     transition: color 0.14s ease;
   }
 
   .st-back-mobile:hover {
-    color: var(--ink);
+    color: var(--dim);
   }
 
   .st-series-mobile {
@@ -1019,9 +972,25 @@
     padding: 0 0 0.375rem;
   }
 
+  .st-listing-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+  }
+
   .st-row-link,
   .st-row-static {
     padding: 0.3125rem 0.375rem;
+  }
+
+  .st-tree li::before {
+    top: 0.4375rem;
   }
 
   .st-line {

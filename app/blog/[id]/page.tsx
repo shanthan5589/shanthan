@@ -3,7 +3,7 @@ import { createMetadata } from "@/lib/metadata";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArticleShell } from "./article-shell";
-import { CommentsWithAuth } from "./page.client";
+// import { CommentsWithAuth } from "./page.client";
 
 function formatArticleDate(rawDate: string): string {
   const date = new Date(rawDate);
@@ -70,7 +70,7 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
         </footer>
       </div>
 
-      <CommentsWithAuth page={id} />
+      {/* <CommentsWithAuth page={id} /> */}
     </ArticleShell>
   );
 }

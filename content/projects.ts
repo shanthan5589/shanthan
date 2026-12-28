@@ -6,6 +6,43 @@ export interface ProjectItem {
   href: string;
 }
 
+export interface WorkGroup {
+  company: string;
+  date: string;
+  items: ProjectItem[];
+}
+
+export const castorAiWork: WorkGroup = {
+  company: "Castor AI",
+  date: "2026-06-01",
+  items: [
+    {
+      name: "Website",
+      shortDescription: "the main company website of Castor AI",
+      description:
+        "The main company website of Castor AI, presenting their AI workforce training, software and automation solutions.",
+      date: "2026-06-01",
+      href: "https://castorai.in/",
+    },
+    {
+      name: "AI Fluency Test",
+      shortDescription: "shows how well you work with AI tools",
+      description:
+        "An LLM-powered platform that creates realistic work scenarios from a resume and evaluates practical AI tool-use strategy on a 0–100 rubric.",
+      date: "2026-06-01",
+      href: "https://ai-fluency-test.vercel.app/",
+    },
+    {
+      name: "Edu",
+      shortDescription: "an AI proficiency platform across five domains",
+      description:
+        "An AI proficiency assessment platform that measures how effectively users apply AI tools across five practical domains.",
+      date: "2026-06-01",
+      href: "https://edu.castorai.in/",
+    },
+  ],
+};
+
 export const projects: ProjectItem[] = [
   {
     name: "Centroid Router",
@@ -42,24 +79,8 @@ export const projects: ProjectItem[] = [
     href: "https://huggingface.co/spaces/shanthan5589/event-horizon",
   },
   {
-    name: "AI Fluency Test",
-    shortDescription: "shows how well you work with AI tools",
-    description:
-      "An LLM-powered platform that creates realistic work scenarios from a resume and evaluates practical AI tool-use strategy on a 0–100 rubric.",
-    date: "2026-06-01",
-    href: "https://ai-fluency-test.vercel.app/",
-  },
-  {
-    name: "Edu",
-    shortDescription: "an AI proficiency platform across five domains",
-    description:
-      "An AI proficiency assessment platform that measures how effectively users apply AI tools across five practical domains.",
-    date: "2026-06-01",
-    href: "https://edu.castorai.in/",
-  },
-  {
     name: "Mitosis Detector",
-    shortDescription: "a YOLOv8 and EfficientNet histopathology pipeline",
+    shortDescription: "mitosis detection in WSI patches",
     description:
       "Built a two-stage pipeline combining YOLOv8 with an EfficientNet-B2 classifier trained on hard negatives to detect"
       + " mitotic figures in histopathology patches extracted from whole-slide images across varying staining protocols.",
